@@ -1,0 +1,19 @@
+source:
+  adapter: csv_extract
+  extract_path: "{data_root}/landing/parks_assets/{extract_id}"   # one folder per extract
+  preload_path: "{data_root}/preload/parks_assets"                # records that already exist in the target
+target:
+  schema: tgt_parks_assets    # the loaded records
+control:
+  schema: ctl_parks_assets    # the pipeline's own state: runs, record state, errors
+
+tables:
+  tgt_address:
+    business_key: [address_code]
+    columns: [address_code, street_number, street_name, city, postal_code, status]
+  tgt_asset:
+
+
+objects_dir: objects
+maps_file: maps/value_maps.yaml
+rules_file: rules/rules.yaml
